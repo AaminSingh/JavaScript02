@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Demo</title>
+    <style>
+        body{
+            background-color: black;
+            color:aliceblue
+        }
+    </style>
+    <script defer src="./exam01.js"></script>
+</head>
+<body>
+    <h1>Lorem ipsum dolor sit amet consectetur 
+        adipisicing elit.</h1>
+
+    <!-- Example 8 Form Handling-->
+     
+    <section id="eample-8">
+        <h2>Form Handling</h2>
+        <form id="feedbackForm">
+            <label for="feedbackInput">Your Feedback:</label>
+             <input type="text" id="feedbackInput"
+             placeholder="Enter feedback"/>
+             <button type="submit">Submit Feedback</button>
+        </form>
+        <p id="feedbackDisplay"></p>
+    </section>
+    <!--Example 9:DOM Content Loaded-->
+    <section id="example-9">
+        <h2>DOM Content Loaded</h2>
+        <p id="domStatus">Waiting for DOM to load......</p>
+    </section>
+
+    <!--EXAMPLE10:CSS manipulation  -->
+    <section id = "example-10">
+        <h2>CSS Classes manipulation</h2>
+        <p id="descriptionText">this text will change color!</p>
+        <button id="toggleHighlight">Toggle Highlight</button>
+    </section>
+    <script>
+     document
+     .getElementById("feedbackForm")
+     .addEventListener('submit', function(event){
+        event.preventDefault();
+        let feedback = document.getElementById("feedbackInput").value;
+        console.log(feedback);
+        document.getElementById("feedbackDisplay").textContent = `Feedback is ${feedback}`;
+    });   
+
+    //ex 9
+    document.addEventListener("DOMContentLoaded", function(){
+        document.getElementById("domStatus").textContent = "Dom fully loaded";
+
+    });
+
+    //ex10
+    document
+    .getElementById("toggleHighlight")
+    .addEventListener("click", function(){
+        let descriptionText = document.getElementById("descriptionText");
+        descriptionText.classList.add("highlight");
+    });
+     
+    </script>
+
+
+</body>
+
+
+</html> 
