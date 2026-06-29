@@ -198,3 +198,35 @@ module.exports = {
    subtract,
    multiply,
 };
+
+/*The "Unpredictable Server" (Promises + Async Logic)
+You won't always use fetch; sometimes you have to build your own asynchronous delays (like waiting for an animation to finish).
+
+The Task: Write a function called pingServer() that returns a Promise.
+
+The Logic: Inside the Promise, use setTimeout to wait 2 seconds. Then, use Math.random(). If the number is greater than 0.5, resolve the promise with the string "Server Responded". If it is less than 0.5, reject it with "Connection Timeout".
+
+Bonus: Call this function and handle both the success and error states properly.*/
+
+function pingServer(){
+   return new Promise((resolve,reject) =>{
+        setTimeout(()=>{
+            const decimal = Math.random();
+            if(decimal>0.5){
+                resolve("Server Responded !!")
+            }else{
+                reject("Connection Timeout!!")
+            }
+        },2000);
+        
+    });
+}
+pingServer()
+.then(result =>{
+    console.log(result)
+    
+})
+.catch(error =>{
+    console.log('error')
+}
+)
